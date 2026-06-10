@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b4745sive1fmf"]
+
+[ext_resource type="Script" uid="uid://db440n8x04ruh" path="res://jugador.gd" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://cgkd328bciee7" path="res://mundo.gd" id="1_lgngo"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lgngo"]
+radius = 20.0
+height = 50.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ba58"]
+size = Vector2(1152, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lgngo"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fw4w5"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_otwa2"]
+size = Vector2(150, 20)
+
+[node name="Mundo" type="Node2D" unique_id=353064206]
+script = ExtResource("1_lgngo")
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=634344494]
+position = Vector2(2, 0)
+script = ExtResource("1_6ba58")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador" unique_id=2127615131]
+shape = SubResource("CapsuleShape2D_lgngo")
+
+[node name="ColorRect" type="ColorRect" parent="Jugador" unique_id=1420260561]
+offset_left = -20.0
+offset_top = -50.0
+offset_right = 20.0
+color = Color(0.28892347, 0.7774376, 0, 1)
+
+[node name="Suelo" type="StaticBody2D" parent="." unique_id=896886237]
+position = Vector2(576, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo" unique_id=381158488]
+shape = SubResource("RectangleShape2D_6ba58")
+
+[node name="ColorRect" type="ColorRect" parent="Suelo" unique_id=312593713]
+offset_left = -576.0
+offset_top = -20.0
+offset_right = 576.0
+offset_bottom = 20.0
+color = Color(0.50928617, 0.50928617, 0.50928617, 1)
+
+[node name="Plataforma1" type="StaticBody2D" parent="." unique_id=54754175]
+position = Vector2(250, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma1" unique_id=1605895313]
+shape = SubResource("RectangleShape2D_lgngo")
+
+[node name="ColorRect" type="ColorRect" parent="Plataforma1" unique_id=91360269]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.50980395, 0.50980395, 0.50980395, 1)
+
+[node name="Plataforma2" type="StaticBody2D" parent="." unique_id=254503461]
+position = Vector2(500, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma2" unique_id=2130608349]
+shape = SubResource("RectangleShape2D_fw4w5")
+
+[node name="ColorRect" type="ColorRect" parent="Plataforma2" unique_id=901326384]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.50980395, 0.50980395, 0.50980395, 1)
+
+[node name="Plataforma3" type="StaticBody2D" parent="." unique_id=142546264]
+position = Vector2(750, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plataforma3" unique_id=1424208132]
+shape = SubResource("RectangleShape2D_otwa2")
+
+[node name="ColorRect" type="ColorRect" parent="Plataforma3" unique_id=70351933]
+offset_left = -100.0
+offset_top = -10.0
+offset_right = 100.0
+offset_bottom = 10.0
+color = Color(0.50980395, 0.50980395, 0.50980395, 1)
